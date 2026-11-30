@@ -1,0 +1,9 @@
+// Datos ficticios: no son fichas oficiales ni validación de ingeniería.
+export const equipos = [
+ {id:1,marca:'Siemens',modelo:'Controlador PLC',numeroParte:'DEMO-PLC-001',categoria:'PLC',descripcion:'Controlador para automatización industrial',atributos:{voltajeAlimentacion:24,tipoAlimentacion:'DC',entradasDigitales:14,salidasDigitales:10,expansionDisponible:true,protocolos:['PROFINET','Modbus TCP']}},
+ {id:2,marca:'ABB',modelo:'Variador de frecuencia',numeroParte:'DEMO-VFD-002',categoria:'Variador',descripcion:'Equipo para control de velocidad de motores',atributos:{voltajeEntrada:380,potenciaNominal:2.2,corrienteNominal:5.6,fases:3,frecuencia:60,gradoProteccion:'IP20'}},
+ {id:3,marca:'Schneider Electric',modelo:'Relevador de control',numeroParte:'DEMO-REL-003',categoria:'Relevador',descripcion:'Relevador para circuitos eléctricos',atributos:{voltajeBobina:24,tipoBobina:'DC',contactos:4,corrienteNominal:10,tipoContacto:'Conmutado',montaje:'Riel DIN'}},
+ {id:4,marca:'Siemens',modelo:'PLC compacto',numeroParte:'DEMO-PLC-004',categoria:'PLC',descripcion:'Controlador compacto de prueba',atributos:{voltajeAlimentacion:24,tipoAlimentacion:'DC',entradasDigitales:8,salidasDigitales:6,expansionDisponible:false,protocolos:['PROFINET']}},
+ {id:5,marca:'Omron',modelo:'Sensor industrial',numeroParte:'DEMO-SEN-005',categoria:'Sensor',descripcion:'Sensor para detección de objetos',atributos:{voltajeAlimentacion:24,tipoAlimentacion:'DC',tipoSensor:'Inductivo',distanciaDeteccion:8,tipoSalida:'PNP',gradoProteccion:'IP67'}},
+ {id:6,marca:'Siemens',modelo:'Pantalla HMI',numeroParte:'DEMO-HMI-006',categoria:'HMI',descripcion:'Interfaz para visualización de procesos',atributos:{voltajeAlimentacion:24,tipoAlimentacion:'DC',tamanoPantalla:7,resolucion:'800x480',pantallaTactil:true,protocolos:['PROFINET'],memoriaRAM:512,puertosEthernet:2}}
+];

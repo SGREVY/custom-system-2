@@ -1,0 +1,7 @@
+// tipo: numero, texto, booleano o lista. operador: igual o minimo.
+const numero=(etiqueta,unidad='',operador='igual')=>({etiqueta,unidad,tipo:'numero',operador});
+const texto=etiqueta=>({etiqueta,tipo:'texto'});
+const booleano=etiqueta=>({etiqueta,tipo:'booleano'});
+export const definicionesAtributos={
+ voltajeAlimentacion:numero('Voltaje de alimentación','V'),tipoAlimentacion:texto('Tipo de alimentación'),entradasDigitales:numero('Entradas digitales','','minimo'),salidasDigitales:numero('Salidas digitales','','minimo'),expansionDisponible:booleano('Capacidad de expansión'),protocolos:{etiqueta:'Protocolos de comunicación',tipo:'lista'},voltajeEntrada:numero('Voltaje de entrada','V'),potenciaNominal:numero('Potencia nominal','kW','minimo'),corrienteNominal:numero('Corriente nominal','A','minimo'),fases:numero('Número de fases'),frecuencia:numero('Frecuencia','Hz'),gradoProteccion:texto('Grado de protección'),voltajeBobina:numero('Voltaje de bobina','V'),tipoBobina:texto('Tipo de bobina'),contactos:numero('Número de contactos','','minimo'),tipoContacto:texto('Tipo de contacto'),montaje:texto('Tipo de montaje'),tipoSensor:texto('Tipo de sensor'),distanciaDeteccion:numero('Distancia de detección','mm','minimo'),tipoSalida:texto('Tipo de salida'),tamanoPantalla:numero('Tamaño de pantalla','pulg','minimo'),resolucion:texto('Resolución'),pantallaTactil:booleano('Pantalla táctil'),memoriaRAM:numero('Memoria RAM','MB','minimo'),puertosEthernet:numero('Puertos Ethernet','','minimo')
+};

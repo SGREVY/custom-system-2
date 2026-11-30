@@ -1,0 +1,2 @@
+import {useEffect,useRef} from 'react';
+export default function Modal({titulo,onCerrar,children}){const ref=useRef(null);useEffect(()=>{const d=ref.current;d.showModal();return()=>{if(d.open)d.close();};},[]);return <dialog ref={ref} className="modal" onCancel={e=>{e.preventDefault();onCerrar();}}><div className="modal-header"><h2>{titulo}</h2><button onClick={onCerrar} aria-label="Cerrar">✕</button></div>{children}</dialog>;}

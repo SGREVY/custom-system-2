@@ -42,6 +42,9 @@ function Sidebar({ onNavigate, rol, cerrarSesion }) {
                     </>
                 )}
 
+              <li onClick={() => onNavigate("catalogo")}>
+                Catálogo técnico
+              </li>
             </ul>
 
             <div className="sidebar-bottom">
