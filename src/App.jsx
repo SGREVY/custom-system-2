@@ -7,6 +7,7 @@ import Perfil from "./pages/Perfil";
 import Calendario from "./pages/Calendario";
 import Vacaciones from "./pages/Vacaciones";
 import RecursosHumanos from "./pages/RecursosHumanos";
+import CatalogoPage from "./features/catalogo/pages/CatalogoPage.jsx";
 
 function App() {
 
@@ -147,6 +148,8 @@ function App() {
                 />
 
                 <main className="dashboard">
+                  {seccion === "catalogo" && <CatalogoPage />}
+
 
                     {/* INICIO */}
                     {seccion === "inicio" && (
