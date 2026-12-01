@@ -25,6 +25,10 @@ function Sidebar({ onNavigate, rol, cerrarSesion }) {
                         <li onClick={() => onNavigate("solicitudes")}>
                             Solicitudes de vacaciones
                         </li>
+
+                        <li onClick={() => onNavigate("encuestas-rh")}>
+                            Administrar encuestas
+                        </li>
                     </>
                 ) : (
                     <>
@@ -38,6 +42,10 @@ function Sidebar({ onNavigate, rol, cerrarSesion }) {
 
                         <li onClick={() => onNavigate("vacaciones")}>
                             Mis vacaciones
+                        </li>
+
+                        <li onClick={() => onNavigate("encuestas")}>
+                            Encuestas de clima laboral
                         </li>
                     </>
                 )}

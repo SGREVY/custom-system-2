@@ -9,8 +9,11 @@ import Vacaciones from "./pages/Vacaciones";
 import RecursosHumanos from "./pages/RecursosHumanos";
 import CatalogoPage from "./features/catalogo/pages/CatalogoPage.jsx";
 
-function App() {
+// Módulo de encuestas
+import Encuestas from "./pages/Encuestas";
+import GestionEncuestas from "./pages/GestionEncuestas";
 
+function App() {
     // Datos del inicio de sesión
     const [correo, setCorreo] = useState("");
     const [contrasena, setContrasena] = useState("");
@@ -28,7 +31,6 @@ function App() {
     // Sección actual
     const [seccion, setSeccion] = useState("inicio");
 
-    // Cambiar sección
     function cambiarSeccion(nuevaSeccion) {
         setSeccion(nuevaSeccion);
     }
@@ -88,7 +90,6 @@ function App() {
 
     // Cargar información del empleado
     useEffect(() => {
-
         if (!usuario) {
             setEmpleado(null);
             return;
@@ -135,7 +136,6 @@ function App() {
     // ==========================================
 
     if (usuario) {
-
         const esRH = usuario.rol === "RH";
 
         return (
@@ -148,15 +148,16 @@ function App() {
                 />
 
                 <main className="dashboard">
-                  {seccion === "catalogo" && <CatalogoPage />}
 
+                    {/* CATÁLOGO */}
+                    {seccion === "catalogo" && (
+                        <CatalogoPage />
+                    )}
 
                     {/* INICIO */}
                     {seccion === "inicio" && (
                         <div>
-                            <h1>
-                                Bienvenido, {usuario.nombre}
-                            </h1>
+                            <h1>Bienvenido, {usuario.nombre}</h1>
 
                             {esRH ? (
                                 <p>
@@ -175,7 +176,6 @@ function App() {
                         <Perfil usuario={usuario} />
                     )}
 
-                    
                     {/* CALENDARIO */}
                     {seccion === "calendario" && (
                         esRH ? (
@@ -187,10 +187,9 @@ function App() {
                                     ? <p>{errorEmpleado}</p>
                                     : empleado
                                         ? <Calendario empleado={empleado} />
-                                        : <p>No se encontró el empleado.</p>
+                                        : <p>No se encontró al empleado.</p>
                         )
                     )}
-
 
                     {/* VACACIONES DEL EMPLEADO */}
                     {seccion === "vacaciones" && !esRH && (
@@ -200,13 +199,22 @@ function App() {
                         />
                     )}
 
-                    {/* ADMINISTRACIÓN DE RH */}
+                    {/* SOLICITUDES DE VACACIONES PARA RH */}
                     {seccion === "solicitudes" && esRH && (
                         <RecursosHumanos usuario={usuario} />
                     )}
 
-                </main>
+                    {/* ENCUESTAS PARA EMPLEADOS */}
+                    {seccion === "encuestas" && !esRH && (
+                        <Encuestas usuario={usuario} />
+                    )}
 
+                    {/* ADMINISTRACIÓN DE ENCUESTAS PARA RH */}
+                    {seccion === "encuestas-rh" && esRH && (
+                        <GestionEncuestas usuario={usuario} />
+                    )}
+
+                </main>
             </div>
         );
     }
@@ -258,7 +266,6 @@ function App() {
                 </form>
 
             </div>
-
         </div>
     );
 }
